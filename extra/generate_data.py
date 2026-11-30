@@ -65,16 +65,17 @@ random.shuffle(alldates)
 patnrs = []
 patsex = []
 patdob = []
+min_dob = testdate - datetime.timedelta(days=80 * 365)
+max_dob = testdate - datetime.timedelta(days=15 * 365)
 for i in range(MAX_PERSONS):
     # reduce chance of duplicate patient numbers (can still happen though)
-    for i in range(10):
+    for j in range(10):
         n = ("0%d-%04d" % ( random.randint(1, 4), random.randint(1, 9999) ) )
         if n not in patnrs:
             break;
     patnrs.append(n)
     patsex.append(random.choice(['Male','Female']))
-    rnddate = datetime.datetime(random.randrange(curryear-80,curryear-15), random.randrange(1,12), random.randrange(1,28))
-    if i == 10: rnddate = rnddate - 900 * datetime.timedelta(days=365)
+    rnddate = min_dob + datetime.timedelta(days=random.randint(0, (max_dob - min_dob).days))
     dob = rnddate.strftime("%#d-%#m-%Y")
     glitch = random.randrange(1, 50)
     if glitch == 1: dob = "NaN"
@@ -87,6 +88,7 @@ w = csv.writer(g, delimiter=";")
 w.writerow(('TestDate', 'Protocol', 'CustomId', 'SubjectId', 'BirthDate', 'Gender', 'TestStage', 'Duration', 'AvgHeartRate', 'AvgLoad'))
 
 # write random lines to file
+error_lines = random.sample(range(TOTAL_LINES), 6)
 s = 99
 for i in range(TOTAL_LINES):
     # progress message
@@ -116,11 +118,8 @@ for i in range(TOTAL_LINES):
         # data entry error, extra space
         if i == 150: # must be divisible by 3
             pid = " " + str(pid)
-        # data entry error, incorrect patient format
-        if i == 300:
-            pid = pid.replace("-", ".")
         # data entry error, entered current date for dob
-        if i == 450:
+        if i == 300:
             dob = testdate.strftime("%#d-%#m-%Y")
         # glitch error on purpose
         glitch = random.randrange(1, 15)
@@ -139,6 +138,26 @@ for i in range(TOTAL_LINES):
     if glitch == 1: dur = "NaN"
     if glitch == 2: hrt = "NaN"
     if glitch == 3: avl = "NaN"
+    # add 6 specific data errors
+    if i in error_lines:
+        erridx = error_lines.index(i)
+        if erridx == 0:
+            sex = "Man" if sex == "Male" else "Vrouw"
+        elif erridx == 1:
+            sex = "Unknown"
+        elif erridx == 2:
+            pid = pid.replace("-", ".")
+        elif erridx == 3:
+            # for example '01-01-1072' instead of '01-01-1972'
+            if dob[-4:-2] == "19":
+                dob = dob[:-4] + "10" + dob[-2:]
+            elif dob[-4:-2] == "20":
+                dob = dob[:-4] + "21" + dob[-2:]
+        elif erridx == 4:
+            dobpart = dob.split("-")
+            dob = dobpart[1] + "/" + dobpart[0] + "/" + dobpart[2]
+        elif erridx == 5:
+            sta = "Cooldown"
 
     # write next line
     w.writerow((dat, pro, '', pid, dob, sex, sta, dur, hrt, avl))
@@ -147,6 +166,8 @@ for i in range(TOTAL_LINES):
 g.close()
 
 # display time to finish
+if (TOTAL_LINES % PROGRESS_UPDATE != 0):
+    print(TOTAL_LINES, "lines generated")
 run_tf = datetime.datetime.now() # finish
 difference = run_tf - run_t0
 print("%s Ready, duration time = %s" % (run_tf, str(difference)))

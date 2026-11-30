@@ -583,16 +583,16 @@ button, or double-click in the list, to remove any unwanted column(s). Use the
 
 ![CSV Lint select columns dialog](/docs/csvlint_select_columns.png?raw=true "CSV Lint plug-in select columns dialog")
 
-Check the `Select distinct values` checkbox to list only distinct
-unique values of a column or combination of columns, and count how often that
-unique value or combination of values was found. This can be useful to check
-if the dataset contains the expected amount of unique names, patients,
-product codes, barcodes etc.
+Check the `Select distinct values only` checkbox to list only distinct unique
+values of a column or combination of columns. Also check
+`Add count_distinct column` to count how often unique values or combinations
+of values are found. This can be useful to check if the dataset contains the
+expected amount of unique names, patients, product codes, barcodes etc.
 
 As an example, if you have a data file where each line is one blood pressure
 measurement of a patient, and you want to verify that each patient in
 the data file has exactly 3 measurements. In that case you can select just the
-column patientId and select sort by `count`, to sort the result by the new
+column patientId and select sort `Ascending` to sort the result by the new
 `count_distinct` column.
 
 If the data is correct, it should list all patientId with a `count_distinct`
@@ -612,8 +612,12 @@ Convert the currently selected CSV file to SQL, XML, JSON or HTML format.
 Select XML or JSON to convert the data to an XML or JSON dataset.
 The plug-in will automatically apply formatting based on the metadata,
 as well as applying character escaping where needed for these formats.
+
 For XML, enter a `Table/tag name` to use as tag name for each record,
-or leave it empty to use the current filename.
+or leave it empty to use the current filename. Column names are interpreted
+as XPath expressions to determine the structure of the generated XML.
+For example, if a column is named `patient/@code` with value "1001",
+the resulting XML will be `<patient code="1001" />`.
 
 Select HTML to convert the data to an HTML table. In the `HTML CSS Style`
 dropdown you can select the row and column colors; None, Minimal UI,
@@ -791,5 +795,6 @@ History
 08-aug-2025 - v0.4.7 Select columns, large files warning, Fixed Width detection improved, minor updates  
 20-jun-2026 - v0.4.8 Fix random crashes, add HTML table option, minor updates  
 30-aug-2026 - v0.4.9 Validate Regular Expressions, auto-open docked window, minor updates  
+30-nov-2026 - v0.4.9.1 Convert to XML, XPath support, minor updates  
 
 BdR©2019-2026 Free to use - send questions or comments: Bas de Reuver - bdr1976@gmail.com

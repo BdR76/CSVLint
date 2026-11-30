@@ -788,7 +788,7 @@ namespace CSVLint
             List<String> xmlnames = new List<String>();
             for (var col = 0; col < csvdef.Fields.Count; col++)
             {
-                var colname = csvdef.Fields[col].Name;
+                var colname = csvdef.Fields[col].Name.Replace(' ', '_');
                 xmlnames.Add(colname);
             }
 
