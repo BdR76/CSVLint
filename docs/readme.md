@@ -10,14 +10,14 @@ CSV Lint plug-in documentation
 
 ![preview screenshot](../csvlint_preview.png?raw=true "CSVLint plug-in preview")
 
-Use the **CSV Lint** plug-in to quickly and easily inspect CSV data files,
-apply syntax highlighting to columns, detect technical errors and fix datetime
-and decimal formatting. It's not meant as a replacement for a
+Use the **CSV Lint** plug-in to quickly inspect CSV data files,
+highlight columns, detect technical errors and correct date/time and decimal
+formatting. It's not meant as a replacement for a
 [spreadsheet](https://www.reddit.com/r/datascience/comments/1dsnbww/youre_not_helping_excel_please_stop_helping/)
 program, but rather as a quality control tool to examine, verify or polish up
 a dataset before further processing.
 
-First install and open Notepad++, then go to the menu item `Plugins > Plugins Admin...`,
+First, install and open Notepad++, then go to the menu item `Plugins > Plugins Admin...`,
 search for "csv lint", check the checkbox and press Install. This will add
 CSV Lint under the `Plugins > CSV Lint` menu item and a CSV Lint icon in the
 toolbar.
@@ -31,14 +31,14 @@ All data processing is done offline on the PC that runs Notepad++.
 Syntax highlighting colors
 --------------------------
 Syntax highlighting will make it easier to see columns in the data files.
-Note that the rendering of the syntax highlighting runs on a separate thread
-in the background. This means that for larger files (~50MB or more) it can
-happen that the beginning of the file displays column colors but at the end of the
-file it's still uncolored.
+Note that syntax highlighting is rendered on a separate thread in
+the background. For larger files (~50 MB or more), the beginning of the file
+may already be highlighted while the end is still being processed, and thus
+appear without the correct colors applied.
 
 There are four pre-defined color schemes you can select using the
 `Highlighting` button on the `Plugins > CSV Lint > Settings` dialog.
-At first time startup, the plug-in will select light or darkmode color scheme,
+At first time startup, the plug-in will select light or dark mode color scheme,
 depending on the Dark Mode setting in the Notepad++ `config.xml`.
 
 ![CSV Lint color styles for syntax highlighting](/docs/csvlint_color_styles.png?raw=true "CSV Lint plug-in color styles for syntax highlighting")
@@ -56,7 +56,7 @@ also see an example [CSVLint.xml file here](https://github.com/BdR76/CSVLint/blo
 You can also change the colors in the "Style Configurator dialog", see menu item
 `Settings > Style configurator... > Language: CSV Lint`. If you have a CSV file
 open you'll immediately see the changes as you edit them. Note that selecting a
-default color scheme in `Setttings` will overwrite any changes made in
+default color scheme in `Settings` will overwrite any changes made in
 the Style Configurator dialog.
 
 ### Default extension ###
@@ -76,27 +76,27 @@ to toggle the CSV Lint window visible.
 
 ![CSV Lint window screenshot](/docs/csvlint_main_window.png?raw=true "CSV Lint plug-in main window")
 
-In the CSV Lint window on the left side, the metadata of the current file is
-displayed. This contains information about the file, which separator is used
-and if it has column headers, as well as all the definitions for each column,
-such as datatype and width.
+The left side of the CSV Lint window displays metadata for the current file.
+This contains information about the file, which separator is used
+and whether it has column headers, as well as all the definitions for each
+column, such as datatype and width.
 
 The metadata is very important for the other features to work. When the
-content of the file and the metadata get out-of-sync, for example when editing
+file contents and metadata become out-of-sync, for example when editing
 the data file, the plug-in may detect the columns incorrectly. This can lead
 to unexpected results when reformatting or validating the data.
 
 The metadata is based on the `schema.ini` format and is required for the editing
 features in the plug-in to work correctly. You can press "Detect columns"
-to automatically detect the metadata from the datafile, and/or manually
+to automatically detect the metadata from the data file, and/or manually
 edit the metadata in the textbox. When manually editing the metadata, always
 press the save icon (blue disk) to apply it before continuing.
 
 ### Detect columns ###
 
 Press the "Detect columns" button to auto-detect column types from the
-currently active file. The auto-detection function will try to infer the
-column separator character and column datatypes by looking at the data.
+currently active file. The auto-detection function attempts to determine
+the column separator character and column datatypes by looking at the data.
 When a file is opened and no schema.ini is found then
 this auto-detection feature will also run once by default.
 
@@ -104,9 +104,9 @@ When a file is opened the plug-in will:
 
 1) check for a `schema.ini` file in same folder as data file
 2) check if the `schema.ini` contains a section for the filename
-2) if no `schema.ini` or section found, then try to auto-detect metadata
+3) if no `schema.ini` or section found, then try to auto-detect metadata
 
-Note; if "Detect columns" cannot automatically detect any columns, then
+Note: if "Detect columns" cannot automatically detect any columns, then
 the metadata definition will look like this:
 
     ; *********************************
@@ -117,7 +117,7 @@ the metadata definition will look like this:
     Col1=Textfile Text Width 9999
 
 In order for automatic column detection to work, the data should have
-the same amount of separator characters on each line, and the separator
+the same number of separator characters on each line, and the separator
 should be one of the characters specified in the `Separators` setting,
 see the [Settings screen](#Settings). For fixed width data files, each
 line should have the same length, and columns are detected by looking where
@@ -127,12 +127,12 @@ numeric, non-numeric and space characters start or end.
 
 You can manually override the auto-detection by unchecking the auto-detect
 checkbox. When the auto-detect is not checked and you press "Detect columns",
-a dialog will appear where you can manually enter the properties of the datafile.
+a dialog will appear where you can manually enter the properties of the data file.
 
 ![CSV Lint detect columns manually dialog](/docs/csvlint_detect_columns.png?raw=true "CSV Lint plug-in detect columns manually dialog")
 
 Here you can enter the column separator character or Fixed Width.
-When selecting "Fixed Width" you can optionally provide a comma separated
+When selecting "Fixed Width" you can optionally provide a comma-separated
 list of the column ending positions in "Column end positions". For example
 the text data `2026-10-15HbA1c 123.5` has column end positions `10, 16, 21`.
 The plug-in expects column character positions, but if you instead enter
@@ -142,20 +142,21 @@ try to detect fixed width columns the same way as auto-detect.
 Click the `[..]` button to paste the current column widths into the textbox,
 either as absolute column positions or right-click for individual column widths.
 
-You can select the "Skip lines" option and the column detection process will skip the first X lines of the file.
-For example when the first line of data (including header names) starts on
-line `16` then you can set "Skip lines" to `15`.
-Note that the `SkipLines` keyword is not officially part of the schema.ini format
-(please upvote [the suggestion here](https://feedback.azure.com/d365community/search/?q=schema.ini)),
+You can select the "Skip lines" option and the column detection process will
+skip the first X lines of the file. For example when the first line of data
+(including header names) starts on line `16` then you can set "Skip lines"
+to `15`. Note that the `SkipLines` keyword is not officially supported by the
+schema.ini format (please upvote
+[the suggestion here](https://feedback.azure.com/d365community/search/?q=schema.ini)),
 so applications that use the ODBC Text driver will ignore this setting.
 
 You can also indicate a comment character, any lines starting with this character will be skipped.
 
 ### Save icon ###
 
-Click this blue-disk to save the metadata after editing the metadata manually
-to apply the changes. This will also save the metadata to a `schema.ini` file
-in the same folder as the data file. The next time you open the datafile with
+Click the blue disk icon to save manually edited metadata and apply the
+changes. This will also save the metadata to a `schema.ini` file
+in the same folder as the data file. The next time you open the data file with
 the plug-in, it will automatically load the metadata from this file.
 
 The file and column metadata will be saved under a section with the filename.
@@ -189,16 +190,16 @@ see schema.ini example below:
     Col3=PartName Text Width 50
     Col4=OrderDate DateTime Width 10
 
-Format can be CSVDelimited for commas, TabDelimited for tabs, for any other
-delimiter use for example Format=Delimited(;). Use FixedLength for fixed
+Use `CSVDelimited` for commas and `TabDelimited` for tabs. For other
+delimiters use for example `Format=Delimited(;)`. Use FixedLength for fixed
 width text files and set the Width for each column.
 
 DateTimeFormat is not case sensitive and uses `dd/mm/yyyy` or `yyyy-mm-dd hh:nn:ss` etc.
 
-DecimalSymbol can be either `.` or `,` and CSV Lint will assume the thousand
-separators symbol is the opposite of the DecimalSymbol. Define the maximum
-decimals digits for example `NumberDigits=2` for values like "1.23" or
-"-45.67" etc.
+DecimalSymbol can be either `.` or `,` and CSV Lint will assume the thousands
+separator is the opposite of the DecimalSymbol. Define the maximum
+number of decimal digits for example `NumberDigits=2` for values like "1.23"
+or "-45.67" etc.
 
 ### Comment lines
 
@@ -229,12 +230,17 @@ enumeration items separated by a `|` character, see example below
     Col13=Question1 Integer Width 1
     ;Col13=Question1 Enumeration 1|2|3|4|5
 	
-Auto-detect will check the unique values for string or integer columns, if the unique value count is less than or equal to the `UniqueValuesMax` setting, then 
-it will be automatically detected and anotated with the `Enumeration` keyword in the metadata.
+Auto-detect checks the unique values in string or integer columns, if
+the unique value count is less than or equal to the `UniqueValuesMax` setting,
+then it will be automatically detected and annotated with the `Enumeration`
+keyword in the metadata.
 
-The plug-in menu options `Convert data` and `Generate metadata` will also export these enumeration metadata, where possible.
-When converting the data to an SQL insert statements, the script will also contain column constrains or enum types, depending on the SQL database type.
-The Generate metadata option for "W3C CSV Schema JSON" will also export the coded value in the `format` tags.
+The plug-in menu options `Convert data` and `Generate metadata` will also
+export these enumeration metadata, where possible. When converting the data
+into SQL INSERT statements, the script will also contain column constraints
+or enum types, depending on the SQL database type. The Generate metadata
+option for "W3C CSV Schema JSON" will also export the coded values in the
+`format` tags.
 
 ### Regular Expressions
 
@@ -248,14 +254,14 @@ like `01-0123`, `02-0987` etc. See the example below.
     Col4=SubjectId Text Width 7
     ;Col4=SubjectId Regex ^\d{2}-\d{4}$
 
-Note: Regular Expressions cannot be automatically detected, you must enter
-these lines yourself (in the example `;Col4=..` etc.), and then
+Note: Regular Expressions cannot be detected automatically. You must enter
+these lines manually (in the example `;Col4=..` etc.), and then
 click the blue disk icon to save, then click the Validate data button.
 See below for some examples of Regular Expressions you can use:
 
 | Column              | Data example    | Regular Expression                                    |
 |---------------------|-----------------|-------------------------------------------------------|
-| Postal codes        | 30329           | `  ^\d{5}$                                          ` |
+| Postal codes        | 53593           | `  ^\d{5}$                                          ` |
 | Dutch postcodes     | 9713 GZ         | `  ^[1-9][0-9]{3}\s?[A-Z]{2}$                       ` |
 | Email addresses     | contact@umc.nl  | `  ^[^\s@]+@[^\s@]+\.[^\s@]+$                       ` |
 | Telephone numbers   | +31-50-321-1234 | `  ^\+?[0-9\s().-]{7,20}$                           ` |
@@ -279,7 +285,7 @@ Reformat data dialog has several options to reformat the entire data file.
 
 ### Column separator ###
 
-Reformat the column separator,  for example from comma separated `,` to semicolon separated `;`.
+Change the column separator, for example from comma-separated `,` to semicolon separated `;`.
 Any values that contain the new separator character will be put in quotes, for example `"error; no read"`.
 
 When converting to fixed width format, it will use the width of each column as set in the metadata.
@@ -287,7 +293,7 @@ Integer or decimal values will be right aligned, any other datatypes are left al
 
 ### Datetime reformat ###
 
-Datetime format, reformat all datetime values in the file uniformly
+Reformat all date/time values in the file using a consistent format
 (preferably to [ISO format](https://xkcd.com/1179/)).
 The drop-down list contains the most common datetime formats, or you can
 freely type any other datetime pattern. This includes two-digit year or
@@ -315,26 +321,27 @@ not the new-lines at the end of each record.
 
 ### Align vertically ###
 
-Align vertically, will add spaces to vertically align all columns.
+This option adds spaces to align all columns vertically.
 The amount of white space is based on the column widths.
 Integer and decimal values will be right aligned and any other datatypes are left aligned,
 similar to reformatting as fixed-width format.
 
 This can be useful for viewing the data, but it's not recommended to store
-the data with this extra white space. The file size will become unnecessary
+the data with this extra white space. The file size will become unnecessarily
 large and it will be more difficult or even impossible for other
 applications to process the data correctly.
 
 ### Trim all values* ###
 
-Trim spaces from all values, for example trim the value `" No sample "` to just `"No sample"`.
+Remove leading and trailing spaces from all values. For example change
+the value `" No sample "` to just `"No sample"`.
 This option can also be used to undo vertically aligned columns.
 
 ### Re-apply quotes* ###
 
-Apply quotes will put all or just certain values in quotes. The default quote
-character is `"` but it can be adjusted typically to `'`, see `DefaultQuoteChar`
-in the settings. Select one of the following options.
+Apply quotes will enclose all or just certain values in quotes. The default
+quote character is `"` but it can be adjusted typically to `'`,
+see `DefaultQuoteChar` in the settings. Select one of the following options.
 
 * None / Minimal = Do not use quotes except when a value contains the column separator character, or a carriage return/line-feed character (this rule is always applied, also for the options below)
 * Values with spaces = Apply quotes only to values that contain one or more spaces
@@ -342,7 +349,7 @@ in the settings. Select one of the following options.
 * All non-numeric values = Apply quotes to all columns except datatypes Integer or Float
 * All values = Apply quotes to all values in all columns
 
-Note: Any quote character in a value will be escaped using two quote characters.
+Note: Any quote characters within a value are escaped by using two quote characters.
 For example applying quotes to text value `CP 3/8" KAVD` will result in `"CP 3/8"" KAVD"`.
 
 ### *General settings ###
@@ -376,7 +383,7 @@ then saving it.
 
 Sort data
 ---------
-Sort data on a single column, and take into account the datatype of the column.
+Sort data by a single column, taking into account the datatype of the column.
 String text columns will be sorted alphabetically. Integer, decimal and
 datetime columns will be sorted according to their respective values.
 Note, that the resulting dataset will have quotes applied according to the
@@ -387,8 +394,8 @@ current `Apply quotes` setting in the Reformat dialog.
 Sort on **value** to sort on the actual values, for example date value `31-01-2026` is lower than `01-12-2026`.  
 Sort on **length of value** to sort on the character length of the values, for example `xray` has a smaller length than `abdominal`.
 
-Sort **ascending** start with low values, end with high values `0 -> 9, A -> Z`  
-Sort **descending** start with high values, end with low values `Z -> A, 9 -> 0`
+Sort in **ascending** order starts with low values, end with high values `0 -> 9, A -> Z`  
+Sort in **descending** order starts with high values, end with low values `Z -> A, 9 -> 0`
 
 When sorting on value, text columns will be sorted alphabetically, integer and
 decimal columns are sorted numerically and datetime values are sorted chronologically.
@@ -397,21 +404,23 @@ codelist. For example, when sorting on an Enumeration column with options
 `Never|Sometimes|Often|Always` the records will be sorted starting with
 `Never`, then `Sometimes`, then `Often` and ending with `Always`.
 
-When sorting on a column that contains several of the same values, then the
-sort order for the lines with those values will not change. Meaning that lines
-with the same value will be in the sort order as they were before sorting.
+When sorting a column that contains duplicate values, the relative order of
+rows with those values is preserved. Meaning that lines with the same value
+will be in the sort order as they were before sorting.
 
-It is not possible to sort on multiple columns, however it is possible to sort
-multiple times to get the same result. For example if you want to sort a
-dataset on visit date ascending and patient numbers descending, you can do
-this by sorting each column but in reverse order. Meaning, first sort on
-patient number descending and then sort on visit date ascending.
+Sorting by multiple columns simultaneously is not supported. However, you can
+achieve the same result by sorting the columns sequentially, in reverse order
+of priority. For example if you want to sort a dataset on visit date ascending
+and patient numbers descending, you can do this by sorting each column but in
+reverse order. Meaning, first sort on patient number descending and then sort
+on visit date ascending.
 
 Add new column(s)
 -----------------
-Add column(s) based on an existing column, either edit a column or split values into new columns.
-Note, that the resulting new dataset will have quotes applied according to the
-current `Apply quotes` setting in the Reformat dialog.
+Add columns based on an existing column by editing its values or splitting
+them into multiple columns. Note, that the resulting new dataset will have
+quotes applied according to the current `Apply quotes` setting in the Reformat
+dialog.
 
 ![CSV Lint add new column dialog](/docs/csvlint_add_new_column.png?raw=true "CSV Lint plug-in add new column dialog")
 
@@ -459,9 +468,9 @@ this is case-sensitive, for example search for `no` and replace with `False`:
 
 ### Split valid and invalid values ###
 
-Split valid and invalid values is useful when an integer column also
-contains string values like `error` or `N/A`. This option will create two new
-columns, one with just the valid values and one containing the invalid values.
+This option is useful when an integer column also contains text values like
+`error` or `N/A`. This option will create two new columns, one with just the
+valid values and one containing the invalid values.
 
 As an example, if there is a column VISITDAT and in the metadata it is defined
 as a date value formatted as `dd-mm-yyyy`, see some example results below:
@@ -476,8 +485,8 @@ as a date value formatted as `dd-mm-yyyy`, see some example results below:
 
 ### Split on character ###
 
-Split on a character, split the value on the Nth occurrence of character or
-string. For example split on `/` with Nth occurrence `1` will split the original
+Splits columns values at the Nth occurrence of a specified character or string.
+For example split on `/` with Nth occurrence `1` will split the original
 value `121/84` into `121` and `84`, see examples below:
 
 | bpvalue              | bpvalue (2) | bpvalue (3)     |
@@ -504,10 +513,10 @@ examples below
 
 ### Split on position ###
 
-Split on character will split column values on certain position. This will
-create two substring values and split them in two new columns. For example,
-enter position `3` to split value `PAT-000123` to `PAT` and `-000123`, see
-other examples below
+Split on position divides column values at a specified character position.
+This will create two substring values and split them in two new columns.
+For example, enter position `3` to split value `PAT-000123` to `PAT`
+and `-000123`, see other examples below
 
 | position        | position (2) | position (3) |
 |-----------------|--------------|--------------|
@@ -532,21 +541,23 @@ see other examples below
 
 ### Remove original column ###
 
+
 By checking the "Remove original column" checkbox the original column will be
 removed after splitting it into new columns. Keep it unchecked to add the new
 columns but also keep the original values.
 
 Note that you can also right-click the radio buttons to deselect them. By not
 selecting any of the options and checking the "Remove original column" you can
-press OK to simply delete the selected original column. Although it's easier
-and recommended to instead use the `Select Columns` dialog to delete columns.
+press OK to simply delete the selected original column. However, it's
+recommended to use the `Select Columns` dialog to delete columns, because that
+is generally easier.
 
 Analyse data report
 -------------------
-Analyse data report will run an analysis on the data file and list summary
-information of all values per column. This can be useful to quickly detect any
-issues with the data. For example mixed datatypes, unexpected coded values,
-integer values out of range etc.
+The Analyse data report analyses the data file and provides summary
+information about the values in each column. This can be useful to quickly
+detect any issues with the data. For example mixed datatypes, unexpected
+coded values, integer values out of range etc.
 
 The output will contain the following information for each column.
 
@@ -556,7 +567,7 @@ The output will contain the following information for each column.
 * Integer range - the minimum and maximum integer value, if any integer values found
 * Decimal range - the minimum and maximum decimal value, if any decimal values found
 * Unique values - list of unique values, if the number of unique values in the column
-is smaller than or equal to `UniqueValuesMax`,else this list will not be shown.
+is smaller than or equal to `UniqueValuesMax`, else this list will not be shown.
 
 See report example for one single column below:
 
@@ -568,9 +579,9 @@ See report example for one single column below:
     n=234          : Training
     n=235          : Warmup
 
-In this example the seventh column has a header name `TestStage`,
-and it only contains the values `Recovery`, `Training` and `Warmup` and empty values.
-The amount of each of these 3 values is listed under "Unique values".
+In this example the seventh column has a header name `TestStage`, and it only
+contains the values `Recovery`, `Training` and `Warmup` and empty values. The
+number of occurrences of each of these 3 values is listed under "Unique values".
 
 Select Columns
 --------------
@@ -605,7 +616,7 @@ of values will be in the order as the values were first found in the dataset.
 
 Convert data
 ------------
-Convert the currently selected CSV file to SQL, XML, JSON or HTML format.
+Convert the currently selected CSV file to SQL, XML, JSON, or HTML.
 
 ![CSV Lint Convert data dialog](/docs/csvlint_convert_data.png?raw=true "CSV Lint plug-in Convert data dialog")
 
@@ -626,7 +637,7 @@ the number of records per table, possibly resulting in multiple tables
 depending on your dataset size.
 
 Select SQL to convert the data to an SQL script to create a database
-table and inserts all records from the CSV datafile into that table.
+table and inserts all records from the CSV data file into that table.
 The insert statement will be grouped in batches of X lines of CSV data,
 as set by the Batch size number in the plug-in Settings.
 
@@ -635,7 +646,7 @@ PostgreSQL, the create table part and the autonumber field `_record_number`
 will be slightly different. Enter a table name to use, or leave it empty to
 use the current filename as table name.
 
-See below for an example of an SQL insert script the plugin will generate:
+See below for an example of an SQL INSERT script the plugin will generate:
 
     -- -------------------------------------
     -- CSV Lint plug-in: v0.4.8
@@ -663,7 +674,7 @@ See below for an example of an SQL insert script the plugin will generate:
     (3003, '2026-09-24 00:00:00', 76.4),
     -- etc.
 
-Note: Oracle is not supported as Database type, but you can work around this by
+Note: Oracle is not supported as database type, but you can work around this by
 using Database type `MySQL / MariaDB` and setting the Batch size to `1`.
 If there are any Date or DateTime values, then add the following line
 at the top of the script.
@@ -674,8 +685,8 @@ Generate metadata
 -----------------
 Generate metadata in different formats based on the column separator,
 column datatypes, date format etc. Note that the generated scripts are meant
-as a starting point for further script development, they don't handle all
-possible data errors and you'll need to write additional code.
+as a starting point for further script development. They do not handle all
+possible data errors, so you may need to write additional code.
 
 ![CSV Lint Generate metadata dialog](/docs/csvlint_generate_metadata.png?raw=true "CSV Lint plug-in Generate metadata dialog")
 
@@ -702,7 +713,7 @@ which contains the following columns:
 | Nr          | Column sequence number                           | 1, 2, 3 etc           |
 | ColumnName  | Column name                                      | PAT_ID, VisitDate etc |
 | DataType    | String, Integer, Decimal, DateTime, Date or Time |                       |
-| Width       | Column maximum width total                       |                       |
+| Width       | Maximum width of the column                      |                       |
 | Decimals    | Nr of decimals, only for DataType=Decimal        | 1, 2, 3 etc           |
 | Mask        | Mask only for DataType=Decimal or DateTime       | #0.00, dd-MM-yyyy etc |
 | Enumeration | Enumeration items separated by pipe character    | No\|Yes\|Unknown      |
@@ -736,10 +747,10 @@ and they are stored in a settings file `%USERPROFILE%\AppData\Roaming\Notepad++\
 | setting          | description                                                                                                     | Default |
 |------------------|-----------------------------------------------------------------------------------------------------------------|---------|
 | CommentChar      | Comment character, when the first lines start with this character they will be skipped as comment lines         | #       |
-| DecimalDigitsMax | Maximum amount of decimals for decimal values, if a value has more then it's considered a text value. Applies to both autodetecting datatypes and validating data | 20 |
+| DecimalDigitsMax | Maximum number of decimals for decimal values, if a value has more than that, it is considered a text value. Applies to both autodetecting datatypes and validating data | 20 |
 |DecimalLeadingZero| Decimal values must have leading zero, set to false to accept values like .5 or .01                             | true    |
 | ErrorTolerance   | Error tolerance percentage, when analyzing allow X % errors. For example when a column with a 1000 values contains all integers except for 9 or fewer non-integer values, then it's still interpreted as an integer column. | 1 |
-| IntegerDigitsMax | Maximum amount of digits for integer values, if a value has more then it's considered a text value. Applies to both autodetecting datatypes and validating data. Useful to distinguish (bar)codes and actual numeric values  | 12 |
+| IntegerDigitsMax | Maximum number of digits for integer values, if a value has more than it's considered a text value. Applies to both autodetecting datatypes and validating data. Useful to distinguish (bar)codes and actual numeric values  | 12 |
 | UniqueValuesMax  | Maximum unique values when detecting or reporting enumeration values, if a column has more then it's interpreted as having datatype text and not coded values. |   15    |
 | YearMaximum      | When detecting date or datetime values, years larger than this value will be considered an out-of-range date.   | 2050    |
 | YearMinimum      | When detecting date or datetime values, years smaller than this value will be considered an out-of-range date.  | 1900    |
@@ -762,7 +773,7 @@ An about dialog with the version number, contact information and a link to the d
 
 Disclaimer
 ----------
-This software is free-to-use and it is provided as-is without warranty of any kind.  
+This software is free-to-use and is provided as-is without warranty of any kind.  
 Always back-up your data files to prevent data loss.  
 All [test files](../testdata/), examples and screenshots provided in this github repository contain fictitious and 
 [randomly generated](https://github.com/BdR76/RandomValuesNPP) data,
